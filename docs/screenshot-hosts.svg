@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Host list screenshot placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0b10"/>
+      <stop offset="1" stop-color="#11151f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <text x="92" y="86" fill="#8a93a3" font-family="Arial, sans-serif" font-size="15" letter-spacing="4">AI STREAMERS · SCREENSHOT PLACEHOLDER</text>
+  <text x="92" y="160" fill="#f5f7fb" font-family="Arial, sans-serif" font-size="46" font-weight="700">Talk to an AI host, live.</text>
+  <g opacity="0.95">
+    <rect x="92" y="220" width="300" height="400" rx="18" fill="#151a25" stroke="#ffffff1a"/>
+    <rect x="108" y="236" width="268" height="300" rx="12" fill="url(#accent)" opacity="0.35"/>
+    <circle cx="242" cy="370" r="48" fill="#ffffff" opacity="0.16"/>
+    <text x="122" y="470" fill="#f5f7fb" font-family="Arial, sans-serif" font-size="24" font-weight="600">Aria</text>
+    <text x="122" y="498" fill="#9aa3b2" font-family="Arial, sans-serif" font-size="15">English · Online</text>
+
+    <rect x="420" y="220" width="300" height="400" rx="18" fill="#151a25" stroke="#ffffff1a"/>
+    <rect x="436" y="236" width="268" height="300" rx="12" fill="#22d3ee" opacity="0.2"/>
+    <circle cx="570" cy="370" r="48" fill="#ffffff" opacity="0.12"/>
+    <text x="450" y="470" fill="#f5f7fb" font-family="Arial, sans-serif" font-size="24" font-weight="600">Ravi</text>
+    <text x="450" y="498" fill="#9aa3b2" font-family="Arial, sans-serif" font-size="15">Hindi · Busy</text>
+
+    <rect x="748" y="220" width="300" height="400" rx="18" fill="#151a25" stroke="#ffffff1a"/>
+    <rect x="764" y="236" width="268" height="300" rx="12" fill="#8b5cf6" opacity="0.2"/>
+    <circle cx="898" cy="370" r="48" fill="#ffffff" opacity="0.12"/>
+    <text x="778" y="470" fill="#f5f7fb" font-family="Arial, sans-serif" font-size="24" font-weight="600">Mira</text>
+    <text x="778" y="498" fill="#9aa3b2" font-family="Arial, sans-serif" font-size="15">English · Online</text>
+  </g>
+</svg>

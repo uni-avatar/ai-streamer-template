@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+.gitignore
+.vercel
+.env
+.env.*
+!.env.example
+*.log
+docs
+README.md
+AGENTS.md
