@@ -9,6 +9,23 @@
 
 生成的代码已带主播 ID 和 `pk_live_...` 访问 token。若站点配置了 CSP 或 Permissions Policy，按控制台提示放行嵌入域，并允许 iframe 使用麦克风。租户 API Key 仅用于服务端。
 
+### 嵌入代码示例
+
+挑一种方式使用。把 `HOST_ID`、`pk_live_...` 和嵌入域替换成控制台给出的值。
+
+```html
+<!-- 气泡。固定区域内嵌时改用 mode="inline" height="640px"。 -->
+<script src="https://anivo.live/dh-live.v1.js" defer></script>
+<dh-live host="HOST_ID" key="pk_live_..." mode="bubble"></dh-live>
+```
+
+```html
+<!-- 纯 iframe -->
+<iframe src="https://anivo.live/embed/h/HOST_ID?k=pk_live_..."
+        allow="microphone; autoplay; fullscreen"
+        style="width:360px;height:640px;border:0"></iframe>
+```
+
 ## 自己部署 H5 前后端
 
 需要 Docker 和 Compose v2。
@@ -49,7 +66,25 @@ docker compose ps
 - **原生主播列表**：输入控制台的 `pk_live_...` 访问 token，加载租户主播，再选择 Online 主播进入原生 Agora 通话。
 - **打开 H5 WebView**：先部署上面的 H5，再输入自己的 HTTPS 地址。从 H5 选择主播并通话。
 
-Android 示例源码在 [dh-platform PR #250](https://github.com/uni-avatar/dh-platform/pull/250)。
+### 从本仓库运行源码
+
+需要 Flutter 3.47.8、JDK 17、Android SDK 36 和 Android 8.0 或以上的设备或模拟器。
+
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
+
+使用 `flutter build apk --debug` 可生成用于安装测试的 APK，输出在 `mobile/build/app/outputs/flutter-apk/app-debug.apk`。发布自己的 APK 时，参考 [Android 签名配置示例](mobile/android/key.properties.example)，在 `mobile/android/` 放入 `key.properties`、自己的签名文件和仅含签名密码的 `release-password.txt`（密钥条目和签名库使用同一个密码），再运行 `flutter build apk --release`。
+
+- [主播列表和原生通话界面](mobile/lib/main.dart)
+- [Agora 会话与挂断](mobile/lib/platform_session.dart)
+- [Android WebView 与麦克风授权](mobile/android/app/src/main/kotlin/com/uniavatar/dhlive/WebDemoActivity.kt)
+
+原生入口用访问 token 请求 `GET /v1/embed/hosts` 和 `POST /v1/embed/sessions`，通过平台返回的短期凭证加入 Agora，挂断调用 `POST /v1/embed/session/end`。高级设置也提供服务端 API Key 直连示例，仅用于受控测试。正式客户端使用访问 token 或由自己的后端签发会话凭证。
+
+以上示例的客户端和 H5 后端代码都在本仓库。构建需要对应 SDK 和依赖包，运行需要平台的主播与通话服务。
 
 ## 常见问题
 
