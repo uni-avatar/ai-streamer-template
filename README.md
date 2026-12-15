@@ -44,7 +44,7 @@ docker compose ps
 
 ## 接入 Android App
 
-安装 [dh-live.apk](https://github.com/uni-avatar/assets/releases/download/dh-live-android-integration-v1.1.1/dh-live.apk)。同一个 App 有两个入口，首次通话需要麦克风权限。
+安装 [ai-streamer-template.apk](https://github.com/uni-avatar/ai-streamer-template/releases/latest/download/ai-streamer-template.apk)。同一个 App 有两个入口，首次通话需要麦克风权限。
 
 - **原生主播列表**：输入控制台的 `pk_live_...` 访问 token，加载租户主播，再选择 Online 主播进入原生 Agora 通话。
 - **打开 H5 WebView**：先部署上面的 H5，再输入自己的 HTTPS 地址。从 H5 选择主播并通话。
