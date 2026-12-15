@@ -1,8 +1,13 @@
 # AI 主播接入模板
 
-用现有网页嵌入通话，或部署一套带主播列表、通话页和通话历史的 H5 应用。模板包含 Next.js 前端和后端接口、PostgreSQL。实时音视频和 AI 推理由平台提供。
+在现有网页嵌入 AI 主播通话，或部署自己的 H5 和 Android 示例。实时音视频和 AI 推理由平台提供。
 
-## 已有网页，直接嵌入
+## 网页嵌入
+
+给现有网页加上气泡、内嵌通话区或 iframe。
+
+<details>
+<summary>查看嵌入步骤与代码</summary>
 
 1. 在平台控制台打开「快速开始 → 网页嵌入」，复制气泡、内嵌或 iframe 代码。
 2. 将代码贴到网页，通过 HTTPS 打开，点击通话并允许使用麦克风。
@@ -26,7 +31,14 @@
         style="width:360px;height:640px;border:0"></iframe>
 ```
 
-## 自己部署 H5 前后端
+</details>
+
+## 独立部署 H5
+
+部署带主播列表、通话页和通话历史的 Next.js 应用。
+
+<details>
+<summary>查看配置与部署命令</summary>
 
 需要 Docker 和 Compose v2。
 
@@ -59,9 +71,14 @@ docker compose ps
 
 本地只改界面时，可运行 `npm ci`，复制 `.env.example` 为 `.env.local` 并配置访问 token，再运行 `npm run dev`。没有 `DATABASE_URL` 时仍可通话，通话历史不可用。
 
-## 接入 Android App
+</details>
 
-安装 [ai-streamer-template.apk](https://github.com/uni-avatar/ai-streamer-template/releases/latest/download/ai-streamer-template.apk)。同一个 App 有两个入口，首次通话需要麦克风权限。
+## Android App
+
+一个 App 提供原生 Agora 通话和 H5 WebView 两个入口。[下载 APK](https://github.com/uni-avatar/ai-streamer-template/releases/latest/download/ai-streamer-template.apk)
+
+<details>
+<summary>查看使用、源码和构建步骤</summary>
 
 - **原生主播列表**：输入控制台的 `pk_live_...` 访问 token，加载租户主播，再选择 Online 主播进入原生 Agora 通话。
 - **打开 H5 WebView**：先部署上面的 H5，再输入自己的 HTTPS 地址。从 H5 选择主播并通话。
@@ -86,9 +103,16 @@ flutter run
 
 以上示例的客户端和 H5 后端代码都在本仓库。构建需要对应 SDK 和依赖包，运行需要平台的主播与通话服务。
 
+</details>
+
 ## 常见问题
+
+<details>
+<summary>查看排查方法</summary>
 
 - **列表为空**：检查 token 所属租户是否已有上线主播。
 - **401**：检查 token 是否填错或停用，更新后重新加载应用配置。
 - **Busy**：主播正在通话或引擎槽位已满。
 - **麦克风不可用**：检查 HTTPS、iframe 的 `allow` 属性及浏览器或 App 的麦克风权限。
+
+</details>
