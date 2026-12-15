@@ -44,9 +44,12 @@ docker compose ps
 
 ## 接入 Android App
 
-最快方式是在 Android WebView 加载自己部署的 HTTPS H5 首页。启用 JavaScript，声明并申请 `RECORD_AUDIO`，在 `WebChromeClient.onPermissionRequest` 中核对可信来源，只授予已获用户同意的音频采集权限。真机验证主播列表、接通、麦克风和挂断。
+从 [Android Release](https://github.com/uni-avatar/assets/releases/tag/dh-live-android-integration-v1.1.0) 下载 APK。两版可同时安装，首次通话需要麦克风权限。
 
-此仓库提供 Web 项目。如果需要原生 Android 通话界面或独立部署实时引擎，需要另行集成。
+- **原生版** `dh-live-native.apk`。输入控制台的 `pk_live_...` 访问 token，加载租户主播列表，再选择 Online 主播进入原生 Agora 通话。
+- **WebView 版** `dh-live-webview.apk`。先部署上面的 H5，再在 App 输入自己的 HTTPS 地址。主播列表和通话控件由 H5 提供。
+
+Android 示例源码在 [dh-platform PR #250](https://github.com/uni-avatar/dh-platform/pull/250)。
 
 ## 常见问题
 
