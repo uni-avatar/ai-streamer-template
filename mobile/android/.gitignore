@@ -10,3 +10,5 @@ key.properties
 release-password.txt
 **/*.keystore
 **/*.jks
+
+/.kotlin/
