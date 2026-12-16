@@ -11,7 +11,14 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.uniavatar.dhlive/webview")
             .setMethodCallHandler { call, result ->
                 if (call.method == "open") {
-                    startActivity(Intent(this, WebDemoActivity::class.java))
+                    val hostId = call.argument<String>("hostId")
+                    val key = call.argument<String>("key")
+                    if (hostId.isNullOrBlank() || key?.startsWith("pk_live_") != true) {
+                        result.error("invalid_call", "Host and access key are required", null)
+                        return@setMethodCallHandler
+                    }
+                    startActivity(Intent(this, WebDemoActivity::class.java)
+                        .putExtra("hostId", hostId).putExtra("key", key))
                     result.success(null)
                 } else {
                     result.notImplemented()

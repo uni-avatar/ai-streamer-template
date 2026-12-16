@@ -58,7 +58,7 @@ class _HostListPageState extends State<HostListPage> {
   Future<void> _load() async {
     final token = _token.text.trim();
     if (!token.startsWith('pk_live_')) {
-      setState(() => _message = '请输入快速开始页的 pk_live_… 访问 token');
+      setState(() => _message = '请粘贴「快速开始 → 代码模板」的 App 访问 Key');
       return;
     }
     setState(() {
@@ -67,9 +67,8 @@ class _HostListPageState extends State<HostListPage> {
       _message = null;
     });
     try {
-      final uri = Uri.parse(
-        '$_api/v1/embed/hosts',
-      ).replace(queryParameters: {'k': token});
+      final uri = Uri.parse('$_api/v1/embed/hosts')
+          .replace(queryParameters: {'k': token});
       final response = await http.get(uri).timeout(const Duration(seconds: 15));
       if (response.statusCode != 200) {
         throw const SessionException('无法读取主播，请检查访问 token');
@@ -109,18 +108,23 @@ class _HostListPageState extends State<HostListPage> {
     if (mounted) await _load();
   }
 
+  Future<void> _openWeb(String hostId) async {
+    try {
+      await const MethodChannel('com.uniavatar.dhlive/webview')
+          .invokeMethod<void>('open', {
+            'hostId': hostId,
+            'key': _token.text.trim(),
+          });
+    } on PlatformException {
+      if (mounted) setState(() => _message = '无法打开 WebView');
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: const Text('AI 主播'),
       actions: [
-        IconButton(
-          tooltip: '高级设置',
-          icon: const Icon(Icons.settings),
-          onPressed: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => const CallPage())),
-        ),
         IconButton(
           tooltip: '刷新',
           onPressed: _loading ? null : _load,
@@ -141,23 +145,10 @@ class _HostListPageState extends State<HostListPage> {
             _hosts = [];
             _message = null;
           }),
-          decoration: const InputDecoration(labelText: '访问 token'),
+          decoration: const InputDecoration(labelText: 'App 访问 Key'),
           onSubmitted: (_) => _load(),
         ),
         const SizedBox(height: 12),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.language),
-          label: const Text('打开 H5 WebView'),
-          onPressed: () async {
-            try {
-              await const MethodChannel(
-                'com.uniavatar.dhlive/webview',
-              ).invokeMethod<void>('open');
-            } on PlatformException {
-              if (mounted) setState(() => _message = '无法打开 WebView');
-            }
-          },
-        ),
         FilledButton(
           onPressed: _loading ? null : _load,
           child: Text(_loading ? '加载中…' : '加载主播'),
@@ -168,7 +159,13 @@ class _HostListPageState extends State<HostListPage> {
             leading: const Icon(Icons.person_outline),
             title: Text(host['name'] as String),
             subtitle: Text(host['status'] == 'online' ? 'Online' : 'Busy'),
-            trailing: const Icon(Icons.videocam_outlined),
+            trailing: IconButton(
+              tooltip: '用 WebView 通话',
+              icon: const Icon(Icons.language),
+              onPressed: host['status'] == 'online'
+                  ? () => _openWeb(host['id'] as String)
+                  : null,
+            ),
             enabled: host['status'] == 'online',
             onTap: host['status'] == 'online'
                 ? () => unawaited(_call(host))

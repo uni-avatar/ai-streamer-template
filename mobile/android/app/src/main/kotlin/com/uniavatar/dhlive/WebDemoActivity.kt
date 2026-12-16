@@ -10,14 +10,11 @@ import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Button
-import android.widget.EditText
 import android.widget.LinearLayout
 
 class WebDemoActivity : Activity() {
     private lateinit var web: WebView
-    private lateinit var address: EditText
-    private var trustedOrigin: String? = null
+    private val trustedOrigin = "https://anivo.live"
     private var pending: PermissionRequest? = null
 
     private fun origin(uri: Uri): String? {
@@ -28,13 +25,15 @@ class WebDemoActivity : Activity() {
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
-        val prefs = getPreferences(MODE_PRIVATE)
-        address = EditText(this).apply {
-            hint = "输入已部署的 H5 HTTPS 地址"
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
-            setSingleLine()
-            setText(prefs.getString("url", ""))
+        val hostId = intent.getStringExtra("hostId")
+        val key = intent.getStringExtra("key")
+        if (hostId.isNullOrBlank() || key?.startsWith("pk_live_") != true) {
+            finish()
+            return
         }
+        val url = Uri.parse(trustedOrigin).buildUpon()
+            .appendPath("embed").appendPath("h").appendPath(hostId)
+            .appendQueryParameter("k", key).build()
         web = WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -64,22 +63,6 @@ class WebDemoActivity : Activity() {
                 }
             }
         }
-        val open = Button(this).apply {
-            text = "打开 H5"
-            setOnClickListener {
-                val url = address.text.toString().trim()
-                val selected = origin(Uri.parse(url))
-                if (selected == null) {
-                    address.error = "请输入有效的 HTTPS 地址"
-                    return@setOnClickListener
-                }
-                pending?.deny()
-                pending = null
-                trustedOrigin = selected
-                prefs.edit().putString("url", url).apply()
-                web.loadUrl(url)
-            }
-        }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setOnApplyWindowInsetsListener { view, insets ->
@@ -90,11 +73,9 @@ class WebDemoActivity : Activity() {
                 )
                 insets
             }
-            addView(address)
-            addView(open)
             addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
         })
-        if (address.text.isNotBlank()) open.performClick()
+        web.loadUrl(url.toString())
     }
 
     override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
@@ -117,8 +98,10 @@ class WebDemoActivity : Activity() {
     override fun onDestroy() {
         pending?.deny()
         pending = null
-        (web.parent as? LinearLayout)?.removeView(web)
-        web.destroy()
+        if (::web.isInitialized) {
+            (web.parent as? LinearLayout)?.removeView(web)
+            web.destroy()
+        }
         super.onDestroy()
     }
 }
