@@ -80,8 +80,8 @@ docker compose ps
 <details>
 <summary>查看使用、源码和构建步骤</summary>
 
-- **原生主播列表**：输入控制台的 `pk_live_...` 访问 token，加载租户主播，再选择 Online 主播进入原生 Agora 通话。
-- **打开 H5 WebView**：先部署上面的 H5，再输入自己的 HTTPS 地址。从 H5 选择主播并通话。
+1. 在控制台「快速开始 → 代码模板」复制 App 访问 Key（`pk_live_...`）。
+2. 粘贴到 App，点击「加载主播」。点击 Online 主播进入原生通话，或点击该主播右侧的地球图标用 WebView 通话。
 
 ### 从本仓库运行源码
 
@@ -99,7 +99,7 @@ flutter run
 - [Agora 会话与挂断](mobile/lib/platform_session.dart)
 - [Android WebView 与麦克风授权](mobile/android/app/src/main/kotlin/com/uniavatar/dhlive/WebDemoActivity.kt)
 
-原生入口用访问 token 请求 `GET /v1/embed/hosts` 和 `POST /v1/embed/sessions`，通过平台返回的短期凭证加入 Agora，挂断调用 `POST /v1/embed/session/end`。高级设置也提供服务端 API Key 直连示例，仅用于受控测试。正式客户端使用访问 token 或由自己的后端签发会话凭证。
+原生入口用访问 token 请求 `GET /v1/embed/hosts` 和 `POST /v1/embed/sessions`，通过平台返回的短期凭证加入 Agora，挂断调用 `POST /v1/embed/session/end`。
 
 以上示例的客户端和 H5 后端代码都在本仓库。构建需要对应 SDK 和依赖包，运行需要平台的主播与通话服务。
 
