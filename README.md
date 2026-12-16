@@ -81,7 +81,7 @@ docker compose ps
 <summary>查看使用、源码和构建步骤</summary>
 
 1. 在控制台「快速开始 → 代码模板」复制 App 访问 Key（`pk_live_...`）。
-2. 粘贴到 App，点击「加载主播」。点击 Online 主播进入原生通话，或点击该主播右侧的地球图标用 WebView 通话。
+2. 粘贴到 App，点击「加载主播」。点击 Online 主播，再选择「进入原生通话」或「进入 WebView 通话」。原生通话使用 App 界面和 Agora SDK，WebView 通话使用 H5 界面。
 
 ### 从本仓库运行源码
 

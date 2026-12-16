@@ -120,6 +120,46 @@ class _HostListPageState extends State<HostListPage> {
     }
   }
 
+  Future<void> _chooseCall(Map<String, dynamic> host) async {
+    final native = await showModalBottomSheet<bool>(
+      context: context,
+      useSafeArea: true,
+      builder: (sheetContext) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '与 ${host['name']} 通话',
+              style: Theme.of(sheetContext).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 20),
+            const Text('原生通话'),
+            const Text('由 App 绘制通话界面，直接使用 Agora SDK。'),
+            FilledButton(
+              onPressed: () => Navigator.pop(sheetContext, true),
+              child: const Text('进入原生通话'),
+            ),
+            const Divider(height: 28),
+            const Text('WebView 通话'),
+            const Text('在 App 内打开网页通话界面，复用 H5 的界面和控件。'),
+            OutlinedButton(
+              onPressed: () => Navigator.pop(sheetContext, false),
+              child: const Text('进入 WebView 通话'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || native == null) return;
+    if (native) {
+      await _call(host);
+    } else {
+      await _openWeb(host['id'] as String);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
@@ -138,14 +178,13 @@ class _HostListPageState extends State<HostListPage> {
         TextField(
           controller: _token,
           enabled: !_loading,
-          obscureText: true,
           autocorrect: false,
           enableSuggestions: false,
           onChanged: (_) => setState(() {
             _hosts = [];
             _message = null;
           }),
-          decoration: const InputDecoration(labelText: 'App 访问 Key'),
+          decoration: const InputDecoration(labelText: 'Key'),
           onSubmitted: (_) => _load(),
         ),
         const SizedBox(height: 12),
@@ -159,16 +198,10 @@ class _HostListPageState extends State<HostListPage> {
             leading: const Icon(Icons.person_outline),
             title: Text(host['name'] as String),
             subtitle: Text(host['status'] == 'online' ? 'Online' : 'Busy'),
-            trailing: IconButton(
-              tooltip: '用 WebView 通话',
-              icon: const Icon(Icons.language),
-              onPressed: host['status'] == 'online'
-                  ? () => _openWeb(host['id'] as String)
-                  : null,
-            ),
+            trailing: const Icon(Icons.chevron_right),
             enabled: host['status'] == 'online',
             onTap: host['status'] == 'online'
-                ? () => unawaited(_call(host))
+                ? () => unawaited(_chooseCall(host))
                 : null,
           ),
       ],
