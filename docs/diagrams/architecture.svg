@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100" role="img" aria-labelledby="title desc">
+  <title id="title">数字人实时交互 API 总体架构</title>
+  <desc id="desc">数字人 API、客户端和后端服务三层架构及 REST、WebSocket、RTC 三条通信链路。</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .layer-title { font-size: 26px; font-weight: 700; }
+      .group-title { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; fill: #64748b; }
+      .card-title { font-size: 20px; font-weight: 700; }
+      .card-desc { font-size: 15px; fill: #64748b; }
+      .pill { font-size: 13px; font-weight: 600; }
+      .edge-label { font-size: 14px; font-weight: 700; }
+      .edge-note { font-size: 13px; fill: #64748b; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4263eb"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7950f2"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f9f8f"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="1100" fill="#f8fafc"/>
+  <text x="72" y="62" font-size="32" font-weight="750">数字人实时交互 API</text>
+  <text x="72" y="94" font-size="16" fill="#64748b">三层职责分离 · REST / WebSocket / RTC 独立承载</text>
+
+  <!-- Digital Human API layer -->
+  <rect x="72" y="132" width="1296" height="478" rx="22" fill="#ffffff" stroke="#dbe4f0" filter="url(#shadow)"/>
+  <rect x="72" y="132" width="8" height="478" rx="4" fill="#4263eb"/>
+  <text x="108" y="180" class="layer-title">数字人 API 层</text>
+  <text x="108" y="210" class="card-desc">平台内部能力与对外协议边界</text>
+
+  <text x="108" y="258" class="group-title">平台服务</text>
+  <rect x="108" y="278" width="390" height="116" rx="14" fill="#f7f9ff" stroke="#dce4ff"/>
+  <circle cx="144" cy="316" r="17" fill="#e7edff"/>
+  <path d="M134 311h20v14h-20z M137 307h14" fill="none" stroke="#4263eb" stroke-width="2" stroke-linejoin="round"/>
+  <text x="174" y="320" class="card-title">图片与音色资产</text>
+  <text x="174" y="350" class="card-desc">上传、处理、授权与复用</text>
+
+  <rect x="522" y="278" width="810" height="116" rx="14" fill="#f7f9ff" stroke="#dce4ff"/>
+  <circle cx="558" cy="316" r="17" fill="#e7edff"/>
+  <path d="M550 317h16M558 309v16" stroke="#4263eb" stroke-width="2" stroke-linecap="round"/>
+  <text x="588" y="320" class="card-title">托管数字人引擎</text>
+  <text x="588" y="350" class="card-desc">语音识别</text>
+  <path d="M686 346h32" stroke="#a5b4d8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="730" y="350" class="card-desc">对话推理</text>
+  <path d="M828 346h32" stroke="#a5b4d8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="872" y="350" class="card-desc">语音合成</text>
+  <path d="M970 346h32" stroke="#a5b4d8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="1014" y="350" class="card-desc">驱动与渲染</text>
+
+  <text x="108" y="446" class="group-title">API 接入面</text>
+  <rect x="108" y="466" width="390" height="112" rx="14" fill="#eef2ff" stroke="#bdcaff"/>
+  <text x="136" y="504" class="card-title">REST 控制平面</text>
+  <text x="136" y="534" class="card-desc">文件 · 资产 · 会话 · 凭证</text>
+  <rect x="350" y="489" width="118" height="27" rx="13" fill="#dce4ff"/>
+  <text x="409" y="508" text-anchor="middle" class="pill" fill="#3151c6">Bearer API Key</text>
+
+  <rect x="522" y="466" width="390" height="112" rx="14" fill="#f4f0ff" stroke="#d8caff"/>
+  <text x="550" y="504" class="card-title">WebSocket 信令平面</text>
+  <text x="550" y="534" class="card-desc">初始化 · 文本 · 播报 · 打断 · 挂断</text>
+  <rect x="760" y="489" width="122" height="27" rx="13" fill="#e8deff"/>
+  <text x="821" y="508" text-anchor="middle" class="pill" fill="#6843d9">session_token</text>
+
+  <rect x="936" y="466" width="396" height="112" rx="14" fill="#eafaf7" stroke="#b9e8df"/>
+  <text x="964" y="504" class="card-title">RTC 媒体平面</text>
+  <text x="964" y="534" class="card-desc">上行麦克风 · 下行数字人音视频</text>
+  <rect x="1190" y="489" width="112" height="27" rx="13" fill="#d4f3ed"/>
+  <text x="1246" y="508" text-anchor="middle" class="pill" fill="#087b70">rtc.token</text>
+
+  <!-- Internal dependency lines -->
+  <path d="M303 394 V466" stroke="#a9b8d4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M717 394 V466" stroke="#a9b8d4" stroke-width="2" marker-end="url(#arrow-violet)"/>
+  <path d="M1134 394 V466" stroke="#a9b8d4" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Client layer -->
+  <rect x="72" y="678" width="812" height="286" rx="22" fill="#ffffff" stroke="#dbe4f0" filter="url(#shadow)"/>
+  <rect x="72" y="678" width="8" height="286" rx="4" fill="#7950f2"/>
+  <text x="108" y="728" class="layer-title">客户端层</text>
+  <text x="108" y="758" class="card-desc">只持有短期凭证，负责实时交互和媒体播放</text>
+
+  <rect x="108" y="804" width="174" height="104" rx="14" fill="#faf9ff" stroke="#ded6ff"/>
+  <text x="195" y="848" text-anchor="middle" class="card-title">麦克风</text>
+  <text x="195" y="878" text-anchor="middle" class="card-desc">用户音频</text>
+
+  <rect x="306" y="790" width="338" height="132" rx="14" fill="#f4f0ff" stroke="#d4c7ff"/>
+  <text x="475" y="838" text-anchor="middle" class="card-title">Web / App</text>
+  <text x="475" y="870" text-anchor="middle" class="card-desc">WebSocket 客户端 · RTC SDK 适配器</text>
+
+  <rect x="668" y="804" width="180" height="104" rx="14" fill="#faf9ff" stroke="#ded6ff"/>
+  <text x="758" y="848" text-anchor="middle" class="card-title">数字人播放器</text>
+  <text x="758" y="878" text-anchor="middle" class="card-desc">音频 / 视频</text>
+
+  <path d="M282 856 H306" stroke="#7950f2" stroke-width="2.5" marker-end="url(#arrow-violet)"/>
+  <path d="M644 856 H668" stroke="#7950f2" stroke-width="2.5" marker-end="url(#arrow-violet)"/>
+
+  <!-- Business backend -->
+  <rect x="916" y="678" width="452" height="286" rx="22" fill="#ffffff" stroke="#dbe4f0" filter="url(#shadow)"/>
+  <rect x="916" y="678" width="8" height="286" rx="4" fill="#0f9f8f"/>
+  <text x="952" y="728" class="layer-title">后端服务</text>
+  <text x="952" y="758" class="card-desc">管理 Session 所有权和长期 API Key</text>
+
+  <rect x="952" y="790" width="380" height="76" rx="14" fill="#eafaf7" stroke="#b9e8df"/>
+  <text x="1142" y="822" text-anchor="middle" class="card-title">API 客户端 / Session 代理</text>
+  <text x="1142" y="848" text-anchor="middle" class="card-desc">创建 · 查询 · 强制结束</text>
+  <rect x="952" y="886" width="178" height="48" rx="12" fill="#f7fffd" stroke="#ccece6"/>
+  <text x="1041" y="916" text-anchor="middle" class="card-desc">用户鉴权</text>
+  <rect x="1154" y="886" width="178" height="48" rx="12" fill="#f7fffd" stroke="#ccece6"/>
+  <text x="1243" y="916" text-anchor="middle" class="card-desc">API Key 安全存储</text>
+
+  <!-- Three clean cross-layer links -->
+  <path d="M1142 790 V636 H303 V578" fill="none" stroke="#4263eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-blue)"/>
+  <rect x="716" y="619" width="140" height="29" rx="14" fill="#ffffff" stroke="#dce4ff"/>
+  <text x="786" y="639" text-anchor="middle" class="edge-label" fill="#3151c6">HTTPS / REST</text>
+
+  <path d="M475 790 V664 H717 V578" fill="none" stroke="#7950f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-violet)"/>
+  <rect x="520" y="650" width="150" height="29" rx="14" fill="#ffffff" stroke="#ded6ff"/>
+  <text x="595" y="670" text-anchor="middle" class="edge-label" fill="#6843d9">WebSocket</text>
+
+  <path d="M604 790 V676 H1134 V578" fill="none" stroke="#0f9f8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-teal)"/>
+  <rect x="846" y="653" width="126" height="29" rx="14" fill="#ffffff" stroke="#ccece6"/>
+  <text x="909" y="673" text-anchor="middle" class="edge-label" fill="#087b70">RTC 媒体</text>
+
+  <!-- Session management relation -->
+  <path d="M644 888 H952" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arrow-blue)"/>
+  <rect x="704" y="872" width="190" height="31" rx="15" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="799" y="893" text-anchor="middle" class="edge-note">申请 Session / 下发临时凭证</text>
+</svg>

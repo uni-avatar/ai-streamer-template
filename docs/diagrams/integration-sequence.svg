@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1180" viewBox="0 0 1440 1180" role="img" aria-labelledby="title desc">
+  <title id="title">数字人实时交互完整时序</title>
+  <desc id="desc">客户端、后端服务、REST API、WebSocket、RTC 和数字人引擎之间的会话创建与实时交互时序。</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .title { font-size: 32px; font-weight: 750; }
+      .subtitle { font-size: 16px; fill: #64748b; }
+      .actor { font-size: 17px; font-weight: 700; }
+      .msg { font-size: 14px; font-weight: 650; }
+      .note { font-size: 13px; fill: #64748b; }
+      .phase { font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+      .life { stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 6 7; }
+    </style>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.07"/></filter>
+    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4263eb"/></marker>
+    <marker id="violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7950f2"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f9f8f"/></marker>
+  </defs>
+  <rect width="1440" height="1180" fill="#f8fafc"/>
+  <text x="72" y="62" class="title">完整交互时序</text>
+  <text x="72" y="94" class="subtitle">会话由后端服务管理，信令与媒体链路并行建立</text>
+
+  <!-- actors -->
+  <g filter="url(#shadow)">
+    <rect x="62" y="132" width="176" height="64" rx="14" fill="#fff" stroke="#dbe4f0"/><rect x="270" y="132" width="176" height="64" rx="14" fill="#eafaf7" stroke="#b9e8df"/><rect x="478" y="132" width="176" height="64" rx="14" fill="#eef2ff" stroke="#bdcaff"/><rect x="686" y="132" width="176" height="64" rx="14" fill="#f4f0ff" stroke="#d8caff"/><rect x="894" y="132" width="176" height="64" rx="14" fill="#eafaf7" stroke="#b9e8df"/><rect x="1102" y="132" width="276" height="64" rx="14" fill="#f7f9ff" stroke="#dce4ff"/>
+  </g>
+  <text x="150" y="171" text-anchor="middle" class="actor">客户端</text><text x="358" y="160" text-anchor="middle" class="actor">后端服务</text><text x="358" y="181" text-anchor="middle" class="note">Session 代理</text><text x="566" y="171" text-anchor="middle" class="actor">REST API</text><text x="774" y="171" text-anchor="middle" class="actor">WebSocket</text><text x="982" y="171" text-anchor="middle" class="actor">RTC</text><text x="1240" y="171" text-anchor="middle" class="actor">托管数字人引擎</text>
+  <line x1="150" y1="210" x2="150" y2="1116" class="life"/><line x1="358" y1="210" x2="358" y2="1116" class="life"/><line x1="566" y1="210" x2="566" y2="1116" class="life"/><line x1="774" y1="210" x2="774" y2="1116" class="life"/><line x1="982" y1="210" x2="982" y2="1116" class="life"/><line x1="1240" y1="210" x2="1240" y2="1116" class="life"/>
+
+  <!-- phase 1 -->
+  <rect x="72" y="230" width="1296" height="34" rx="17" fill="#edf2ff"/><text x="96" y="253" class="phase" fill="#3151c6">01 · 创建会话</text>
+  <path d="M150 300 H350" fill="none" stroke="#4263eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#blue)"/><text x="254" y="289" text-anchor="middle" class="msg">申请 Session</text>
+  <path d="M358 350 H558" fill="none" stroke="#4263eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#blue)"/><text x="462" y="339" text-anchor="middle" class="msg">POST /realtime/sessions</text><text x="462" y="362" text-anchor="middle" class="note">Bearer API Key</text>
+  <path d="M566 400 H1232" fill="none" stroke="#4263eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#blue)"/><text x="900" y="389" text-anchor="middle" class="msg">准备图片、音色与托管 Agent</text>
+  <path d="M1240 450 H574" fill="none" stroke="#4263eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#blue)"/><text x="900" y="439" text-anchor="middle" class="msg">准备完成</text>
+  <path d="M566 500 H366" fill="none" stroke="#4263eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#blue)"/><text x="462" y="489" text-anchor="middle" class="msg">session_token + rtc.token</text>
+  <path d="M358 550 H158" fill="none" stroke="#4263eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#blue)"/><text x="254" y="539" text-anchor="middle" class="msg">下发短期凭证</text>
+
+  <!-- phase 2 -->
+  <rect x="72" y="590" width="1296" height="34" rx="17" fill="#f2edff"/><text x="96" y="613" class="phase" fill="#6843d9">02 · 并行建立实时链路</text>
+  <path d="M150 664 H766" fill="none" stroke="#7950f2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#violet)"/><text x="462" y="650" text-anchor="middle" class="msg">连接并发送 session.initialize</text>
+  <path d="M150 716 H974" fill="none" stroke="#0f9f8f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#teal)"/><text x="566" y="702" text-anchor="middle" class="msg">join(rtc.token) + 发布麦克风</text>
+  <path d="M1240 770 H782" fill="none" stroke="#7950f2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#violet)"/><text x="1010" y="759" text-anchor="middle" class="msg">session.ready</text>
+  <path d="M774 814 H158" fill="none" stroke="#7950f2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#violet)"/><text x="462" y="803" text-anchor="middle" class="msg">开放输入控件</text>
+
+  <!-- phase 3 -->
+  <rect x="72" y="852" width="1296" height="34" rx="17" fill="#e7f8f5"/><text x="96" y="875" class="phase" fill="#087b70">03 · 实时交互与结束</text>
+  <path d="M150 926 H766" fill="none" stroke="#7950f2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#violet)"/><text x="462" y="912" text-anchor="middle" class="msg">文本 / 播报 / 打断</text>
+  <path d="M150 974 H974" fill="none" stroke="#0f9f8f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#teal)"/><text x="566" y="960" text-anchor="middle" class="msg">麦克风音频</text>
+  <path d="M1240 1020 H990" fill="none" stroke="#0f9f8f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#teal)"/><text x="1115" y="1009" text-anchor="middle" class="msg">数字人音视频</text>
+  <path d="M982 1065 H158" fill="none" stroke="#0f9f8f" stroke-width="2.8" stroke-linecap="round" marker-end="url(#teal)"/><text x="566" y="1051" text-anchor="middle" class="msg">订阅并播放</text>
+  <path d="M150 1130 H766" fill="none" stroke="#7950f2" stroke-width="2.8" stroke-linecap="round" marker-end="url(#violet)"/><text x="462" y="1116" text-anchor="middle" class="msg">session.end</text>
+</svg>
