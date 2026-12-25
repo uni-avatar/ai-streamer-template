@@ -4,6 +4,7 @@ This repository is a working Next.js + PostgreSQL demo of an AI host list and em
 
 ## Read first
 
+- `llms.txt` and `docs/ai-integration.md` — concise entry point and integration guide for coding agents; `docs/api.md` is the full API contract.
 - `.env.example` — the four variables. `.env` / `.env.local` are gitignored and **must never be committed**.
 - `README.md` — quick start, API contract, troubleshooting.
 - `lib/config.ts` — runtime env parsing. `NEXT_PUBLIC_*` is read with bracket access so the Docker image is not tied to a build-time key. Do not change this to `process.env.NEXT_PUBLIC_FOO`.

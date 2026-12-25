@@ -2,6 +2,12 @@
 
 在现有网页嵌入 AI 主播通话，或部署自己的 H5 和 Android 示例。实时音视频和 AI 推理由平台提供。
 
+> AI 编程助手 / Agent 请先读根目录 [`llms.txt`](llms.txt)：它是精简索引，指向接入指南 [`docs/ai-integration.md`](docs/ai-integration.md) 和完整 API 文档 [`docs/api.md`](docs/api.md)。
+
+## 完整 API 文档
+
+公开接口、会话、RTC 凭证与事件说明见 [完整 API 文档](docs/api.md)。
+
 ## 网页嵌入
 
 给现有网页加上气泡、内嵌通话区或 iframe。

@@ -1,0 +1,10 @@
+# Anivo integration template
+
+> Index for AI coding agents integrating Anivo real-time avatar calls. Read this first, then follow the linked integration guide and full API reference.
+
+## Start here
+
+- [AI integration guide](docs/ai-integration.md): integration paths, embed snippets, configuration, verification, and security rules.
+- [Full API reference](docs/api.md): complete platform API contract.
+- [README](README.md): web embedding, standalone H5 deployment, and the Android demo.
+- [Repository agent instructions](AGENTS.md): maintenance rules and verification commands.
